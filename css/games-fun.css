@@ -92,7 +92,7 @@
 .fs-hook::before { content: ''; position: absolute; left: 50%; top: -8px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: linear-gradient(#EF8A7A 0 50%, #fff 50%); border: 3px solid #5A4B45; }
 .fs-hook svg { margin-top: 18px; }
 .fs-ask { left: 24px; transform: none; }
-.shelf-tabs:has(.shelf-tab:nth-child(5)) .shelf-tab { padding: 0 14px; gap: 7px; font-size: 19px; }
+.shelf-tabs:has(.shelf-tab:nth-child(5)) .shelf-tab { padding: 0 14px; gap: 7px; font-size: 20px; }
 
 /* after a child's-eye check */
 .fs-fish { position: absolute; }

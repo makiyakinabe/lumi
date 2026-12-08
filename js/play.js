@@ -97,7 +97,7 @@
     const cards = games.map((g) => `<button class="game-card" data-a="gOpen" data-v="${g.id}" style="background:${g.tint}">
       <span class="game-ic" style="color:${g.ink}">${ic(g.icon, 92)}</span>
       <span class="game-name">${g.name}</span>
-      <span class="game-kind" style="color:${g.ink}">${g.kind}</span>
+      <span class="game-kind" style="--gk:${g.ink}">${g.kind}</span>
       <span class="game-lvl" aria-label="${LEVEL_NAMES[levelOf(g.id)]}">${ic('star', 18).repeat(levelOf(g.id))}</span>
       ${state.profile.targets[g.skill] ? `<span class="tile-focus">${ic('star', 22)}</span>` : ''}
     </button>`).join('');

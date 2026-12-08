@@ -721,6 +721,13 @@ These checks keep words readable on any screen, at any text size and in any home
   - a lonely bit on the last line.
 
   It ran on 4:3 iPads, 1194 × 834, 16:10 and 16:9 laptops, phones held sideways (iPhone, Android) and an ultra-wide monitor. It covered all three age groups, text sizes up to Extra large, and Chinese, Malay and Tamil.
+- **One style everywhere.** A style check reads every word on every screen: its font, size, weight and colour, and whether it sits on a picture or on other words.
+  - **One font:** Nunito, in bold weights only (700 to 900), so every screen reads the same.
+  - **One type scale:** 15, 16, 18, 20, 22, 24, 26, 28, 30, 34, 40, 46, 56 and 64 (on the 1194 x 834 stage). Nothing is smaller than 15. Odd sizes in between (11 to 14, 17, 19, 21 and so on) were moved to the nearest step.
+  - **Sentence case:** labels are no longer in small capitals, so short labels read like every other label.
+  - **Readable colours:** a word in a category colour (a game's kind, a talk board folder) uses a deeper shade of that colour so it can be read. Faint words (empty message, locked badges, empty basket) are dark enough to read too.
+  - **Card titles match:** the titles on the Games, Stories and Learn cards are all the same size.
+  - **No words on pictures:** the small pictures on the Stories cards show the place only, without tiny answer buttons or speech bubbles on top.
 - **Buttons never sit on top of each other.** A second script taps its way through every screen and checks that no two buttons overlap, that nothing falls off the screen, and that every game opens.
   - **The top row makes room for Break and Pause.** If the Back, Say and Hint buttons and the tabs need more room, the tabs get a little narrower first. If that is still not enough, they move to a row of their own.
   - **The drum kit keeps its shape** on wide phones, so the drums never pile up or fall off the bottom.

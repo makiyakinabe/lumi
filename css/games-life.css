@@ -13,7 +13,7 @@
 .ev-meter { display: block; width: 340px; height: 20px; border-radius: 10px; background: #E9E1D4; overflow: hidden; }
 .ev-meter i { display: block; height: 100%; border-radius: 10px; background: var(--teal); transition: width 0.15s linear; }
 .ev-rounds { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); }
-.ev-scene em, .sp-basket em, .sp-tray em { font-style: normal; font-size: 20px; font-weight: 800; color: #B9AC9C; }
+.ev-scene em, .sp-basket em, .sp-tray em { font-style: normal; font-size: 20px; font-weight: 800; color: #8E7D70; }
 .ck-basket.hot, .ck-bowl.hot, .sp-basket.hot, .sp-tray.hot, .fz-eye.hot { box-shadow: 0 0 0 6px rgba(47, 126, 121, 0.35); }
 .ck-food.dragging, .sp-item.dragging, .sp-money.dragging, .ck-scoop.dragging, .fz-btn.dragging, .fz-clip.dragging, .fz-lace.dragging { z-index: 40; }
 
@@ -162,7 +162,7 @@
 .cl-hand.min i { left: -7px; width: 14px; height: 196px; background: #5E8FC4; border: 3px solid #3F6A9C; }
 .cl-hand.min.fixed i { opacity: 0.35; }
 .cl-pin { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px; border-radius: 50%; background: #3B2F2F; pointer-events: none; }
-.cl-key { display: flex; gap: 26px; font-size: 19px; font-weight: 800; color: var(--muted); }
+.cl-key { display: flex; gap: 26px; font-size: 20px; font-weight: 800; color: var(--muted); }
 .cl-key span { display: flex; align-items: center; gap: 8px; }
 .cl-key i { display: inline-block; height: 12px; border-radius: 6px; }
 .cl-key i.short { width: 30px; background: #EF8A7A; }
@@ -253,7 +253,7 @@
 /* Lumi's kitchen: real food at each stage */
 .ck-pack { display: inline-block; }
 .ck-need { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.ck-need i { font-style: normal; font-size: 14px; font-weight: 800; color: var(--muted); text-transform: capitalize; }
+.ck-need i { font-style: normal; font-size: 15px; font-weight: 800; color: var(--muted); text-transform: capitalize; }
 .ck-food-art { display: block; width: 200px; height: 150px; }
 .ck-bowl .ck-food-art { width: 190px; height: 142px; }
 .ck-need { height: 92px; }

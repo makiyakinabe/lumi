@@ -1,5 +1,5 @@
 /* games-adventure.css: Lumi's run, Lumi's kart, Star path (js/games-adventure.js) */
-.shelf-tabs:has(.shelf-tab:nth-child(6)) .shelf-tab { padding: 0 10px; gap: 6px; font-size: 17px; }
+.shelf-tabs:has(.shelf-tab:nth-child(6)) .shelf-tab { padding: 0 10px; gap: 6px; font-size: 18px; }
 .shelf-tabs:has(.shelf-tab:nth-child(6)) { gap: 6px; }
 .shelf-tabs:has(.shelf-tab:nth-child(6)) .shelf-tab .ic { width: 26px; height: 26px; }
 

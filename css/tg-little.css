@@ -6,7 +6,7 @@
 .tg-copy .cp-q { position: static; }
 .tg-copy .cp-cards { max-width: 900px; }
 .tg-copy .cp-card { position: relative; width: 190px; height: 190px; font-size: 22px; }
-.tg-copy .cp-cards.n6 .cp-card { width: 160px; height: 165px; font-size: 19px; }
+.tg-copy .cp-cards.n6 .cp-card { width: 160px; height: 165px; font-size: 20px; }
 .tg-copy .cp-cards.n6 .cp-card svg { width: 84px; height: 84px; }
 .tg-copy .cp-num { position: absolute; top: 8px; right: 10px; width: 34px; height: 34px; border-radius: 50%; background: var(--teal); color: #fff; font-style: normal; font-size: 20px; display: flex; align-items: center; justify-content: center; }
 .tg-copy .cp-show { display: flex; align-items: center; justify-content: center; gap: 60px; width: 100%; }
@@ -56,7 +56,7 @@
 .tg-breathe .br-pad.held { border-style: solid; border-color: #8EB8E5; background: #E3EEFA; }
 .tg-breathe .br-pad.lumi-holds { border-style: solid; border-color: #E6DCCB; background: #FFF8EE; cursor: default; }
 .tg-breathe .br-pad-name { font-size: 24px; font-weight: 800; color: var(--ink); }
-.tg-breathe .br-pad-hint { font-size: 17px; font-weight: 700; color: var(--muted); }
+.tg-breathe .br-pad-hint { font-size: 18px; font-weight: 700; color: var(--muted); }
 .tg-breathe .br-mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; height: 100%; }
 .tg-breathe .br-sky { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
 .tg-breathe .br-balloon { line-height: 0; transform-origin: 50% 60%; }

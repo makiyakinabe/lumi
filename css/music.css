@@ -98,7 +98,7 @@
 .mu-lvl button.on { background: #FFF1C2; box-shadow: inset 0 0 0 3px #E0B94A; }
 .mu-lvl svg { margin: 0 -2px; }
 .mu-drum.cym { background: var(--c); }
-.mu-inst { gap: 6px; padding: 0 8px; } .mu-inst svg { width: 40px; height: 40px; } .mu-inst b { font-size: 17px; }
+.mu-inst { gap: 6px; padding: 0 8px; } .mu-inst svg { width: 40px; height: 40px; } .mu-inst b { font-size: 18px; }
 
 /* ---- detailed, softly 3D instruments */
 /* drums: a drum head with chrome rim and tuning bolts sitting on a shell you can see */

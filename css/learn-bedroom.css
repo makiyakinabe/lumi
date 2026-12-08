@@ -43,7 +43,7 @@
 .lr-tt-col.tmr { background: #FFF3CC; }
 .lr-tt.on .lr-tt-col.today { opacity: 0.45; }
 .lr-tt.on .lr-tt-col.tmr { box-shadow: 0 0 0 4px #F4D35E; }
-.lr-tt-day { display: block; font-size: 17px; text-align: center; color: #6B5A4E; padding: 2px 0; }
+.lr-tt-day { display: block; font-size: 18px; text-align: center; color: #6B5A4E; padding: 2px 0; }
 .lr-tt-col.tmr .lr-tt-day { color: var(--ink); }
 .lr-tt-row { display: flex; align-items: center; gap: 10px; height: 64px; padding: 0 8px; border-radius: 10px; background: #fff; }
 .lr-tt-pic { position: relative; width: 40px; height: 50px; flex: none; line-height: 0; }
@@ -58,7 +58,7 @@
 .lr-ci { display: flex; align-items: center; gap: 10px; height: 76px; padding: 0 10px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 2px #F1E9DC; }
 .lr-ci-art { width: 62px; height: 54px; flex: none; line-height: 0; display: flex; align-items: center; justify-content: center; }
 .lr-ci-art > svg { max-width: 100%; max-height: 100%; }
-.lr-ci-l { flex: 1; min-width: 0; font-size: 19px; white-space: nowrap; }
+.lr-ci-l { flex: 1; min-width: 0; font-size: 20px; white-space: nowrap; }
 .lr-ci-ok { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 3px dashed #D9CFC0; display: flex; align-items: center; justify-content: center; color: #fff; box-sizing: border-box; }
 .lr-ci-ok.on { border: 0; background: #5BAA4A; animation: lrPop 0.5s ease-out both; }
 .lr-spark { animation: lrTwinkle 1.4s ease-in-out infinite; }

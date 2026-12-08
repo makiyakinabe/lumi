@@ -162,7 +162,7 @@
     return `<button class="game-card tg-card" data-a="${action}" data-v="${d.id}" style="background:${d.tint}">
       <span class="game-ic" style="color:${d.ink}">${ic(d.icon, 84)}</span>
       <span class="game-name">${esc(d.name)}</span>
-      <span class="game-kind" style="color:${d.ink}">${esc(d.kind)}</span>
+      <span class="game-kind" style="--gk:${d.ink}">${esc(d.kind)}</span>
       ${d.skill && state.profile.targets[d.skill] ? `<span class="tile-focus">${ic('star', 22)}</span>` : ''}
     </button>`;
   }

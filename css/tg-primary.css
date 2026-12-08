@@ -79,7 +79,7 @@
 .tg-echo .ec-drum.hit svg { filter: drop-shadow(0 0 18px rgba(255, 214, 64, 0.95)); }
 @keyframes ecHit { 0% { transform: scale(1); } 30% { transform: scale(1.12, 0.9); } 100% { transform: scale(1); } }
 .tg-echo .ec-foot { height: 64px; }
-.tg-echo .ec-again { height: 60px; padding: 0 22px; border-radius: 30px; border: 3px solid #D9CCF2; background: #fff; display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; color: #7055B8; }
+.tg-echo .ec-again { height: 60px; padding: 0 22px; border-radius: 30px; border: 3px solid #D9CCF2; background: #fff; display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: #7055B8; }
 
 /* ======================================================================= Lumi says */
 .tg-lumisays .ls-pick { display: flex; flex-direction: column; align-items: center; gap: 22px; padding-top: 40px; }
@@ -137,7 +137,7 @@
 .tg-hidelumi .hl-qlabel { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; color: var(--ink); flex: none; width: 150px; line-height: 1.15; }
 .tg-hidelumi .hl-qs { display: flex; gap: 8px; flex: 1; min-width: 0; }
 .tg-hidelumi .hl-q { flex: 1; min-width: 0; height: 80px; border-radius: 18px; border: 3px solid #EFE0C4; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.1; padding: 2px 4px; position: relative; text-align: center; }
-.tg-hidelumi .hl-q i { position: absolute; top: -10px; right: -4px; font-style: normal; font-size: 14px; color: #fff; padding: 2px 8px; border-radius: 10px; background: var(--muted); }
+.tg-hidelumi .hl-q i { position: absolute; top: -10px; right: -4px; font-style: normal; font-size: 15px; color: #fff; padding: 2px 8px; border-radius: 10px; background: var(--muted); }
 .tg-hidelumi .hl-q.yes i { background: var(--green); }
 .tg-hidelumi .hl-q.no i { background: #D9533F; }
 .tg-hidelumi .hl-q[disabled] { opacity: 0.75; }
@@ -240,7 +240,7 @@
 .tg-hawker .hk-bag.tied .hk-bagin { opacity: 0.85; }
 /* eat here or take away, anything else */
 .tg-hawker .hk-choose { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
-.tg-hawker .hk-opt { width: 180px; height: 156px; border-radius: 26px; background: #fff; border: 4px solid #F3D9BC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 21px; font-weight: 800; color: var(--ink); box-shadow: 0 6px 0 rgba(90, 60, 40, 0.12); }
+.tg-hawker .hk-opt { width: 180px; height: 156px; border-radius: 26px; background: #fff; border: 4px solid #F3D9BC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 22px; font-weight: 800; color: var(--ink); box-shadow: 0 6px 0 rgba(90, 60, 40, 0.12); }
 .tg-hawker .hk-opt:active { transform: translateY(4px); box-shadow: none; }
 .tg-hawker .hk-opt small { font-size: 15px; color: var(--muted); }
 .tg-hawker .hk-optic, .tg-hawker .hk-opt-art { position: relative; width: 64px; height: 64px; line-height: 0; display: block; }

@@ -10,7 +10,7 @@
 .together-grid.many { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .together-grid.many .together-card { flex-direction: column; justify-content: center; text-align: center; gap: 8px; padding: 10px; }
 .together-grid.many .together-card .game-name { font-size: 22px; }
-.together-grid.many .together-card .small { font-size: 14px; }
+.together-grid.many .together-card .small { font-size: 15px; }
 
 /* ---------- the frame ---------- */
 .tg-stage { position: relative; display: flex; align-items: center; justify-content: center; background: linear-gradient(#FFFDF8, var(--tg-tint, #F6E7D3)); overflow: hidden; }
@@ -42,7 +42,7 @@
 .tg-say { position: absolute; padding: 12px 20px; border-radius: 22px; background: #fff; font-size: 22px; font-weight: 800; color: var(--ink); box-shadow: 0 4px 0 rgba(90, 60, 40, 0.08); z-index: 5; max-width: 420px; line-height: 1.25; }
 /* a small talk strip (core words the child can tap) */
 .tg-talk { display: flex; gap: 12px; }
-.tg-word { width: 120px; height: 104px; border-radius: 22px; border: 4px solid #fff; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 19px; font-weight: 800; color: var(--ink); box-shadow: 0 5px 0 rgba(90, 60, 40, 0.1); }
+.tg-word { width: 120px; height: 104px; border-radius: 22px; border: 4px solid #fff; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 20px; font-weight: 800; color: var(--ink); box-shadow: 0 5px 0 rgba(90, 60, 40, 0.1); }
 .tg-word:active { transform: scale(0.96); }
 /* "we did it" style button in the bar */
 .tg-bar-note { font-size: 20px; font-weight: 800; color: var(--muted); }
