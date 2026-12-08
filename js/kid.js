@@ -463,6 +463,7 @@
   A.celebrationWaiting = () => queue.length > 0;
   A.showCelebrationSoon = () => { if (queue.length) setTimeout(showCelebration, 700); };
   function showCelebration() {
+    if (state.settings.celebrate === 'none') { queue.length = 0; return; } // Grown-ups › Sensory › Celebrations: None
     if (!celEl.hidden || S.paused || !queue.length || !childScreen(S.screen) || busy()) return;
     const c = queue.shift();
     celEl.innerHTML = `<div class="celebrate-card">${c.html}

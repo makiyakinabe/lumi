@@ -4,7 +4,7 @@
   quietly fetches any newer version in the background, which shows the next time Lumi is opened.
   When you add or rename a file, add it to FILES and change VERSION.
 */
-const VERSION = 'lumi-2026-12-08-1';
+const VERSION = 'lumi-2026-12-08-2';
 const FILES = [
   './',
   'index.html',
@@ -15,6 +15,7 @@ const FILES = [
   'css/learn-bath.css',
   'css/learn-bedroom.css',
   'css/learn-life.css',
+  'css/plus.css',
   'css/learn.css',
   'css/story-care.css',
   'css/story-out.css',
@@ -83,6 +84,9 @@ const FILES = [
   'js/narrator.js',
   'js/everyday.js',
   'js/access.js',
+  'js/qr.js',
+  'js/sharing.js',
+  'js/plus.js',
   'js/fittext.js',
   'js/rhythm-kitchen.js',
   'js/games-fun.js',

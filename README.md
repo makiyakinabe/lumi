@@ -375,6 +375,34 @@ It focuses on routines, communication and emotional regulation, with three modes
 
 It is plain HTML, CSS and JavaScript. There is nothing to install and no build step.
 
+## For grown-ups: week at a glance, shared plans, play time (js/plus.js, js/sharing.js, js/qr.js)
+
+- **Setup in 3 steps.** The first steps are: About your child (age, name, how Lumi says the name, an optional photo), then Sound and look (sounds On/Soft/Off, Lumi talks or not, celebrations, difficulty, colours), then What Lumi helps with.
+- **This week at a glance.** Overview and the top of Progress show four big numbers with how they changed from last week: games played, feelings shared, routine steps and talk messages. Below them is a 7-day strip. A bigger dot means more was done that day, and the face shows the feeling shared most that day.
+- **Plans shared with school.** Use Timetable › **Share**.
+  - It turns the day into a QR code and a link, marked as shared by Home, School or Therapy. The other tablet's camera opens the link.
+  - After the Grown-ups password, Lumi shows the steps and asks which days to put them on (or Today only), and whether to replace that day's steps or keep them too.
+  - Shared steps say "From School" in the timetable.
+  - There is no server: the whole plan is packed into the link. Photos stay on the tablet that made them.
+  - **Got a plan from someone?** accepts a pasted link or code.
+  - Links point to Lumi's own web address, or to `A.HOME_URL` (GitHub Pages) when Lumi is opened as a file or inside another page.
+- **Move to a new tablet.** Child › Backup has three buttons:
+  - **Send to another tablet** opens the tablet's share sheet (AirDrop, Nearby Share, WhatsApp, email).
+  - Backups now include voice recordings and the uploaded song. You can turn this off.
+  - **Go back to an earlier day**: Lumi keeps a copy of the last 3 days on the tablet, plus one from just before a restore, in case something is changed by mistake.
+  - Overview reminds you when there has been no backup for a month.
+- **Celebrations.** Sensory › Sound › **Celebrations**:
+  - **Big** is the usual.
+  - **Small** turns off confetti and sparkle animation and softens the chimes.
+  - **None** turns off the pop-ups too and makes the chimes quiet. Stars and badges still count.
+- **Play time.** Sensory › **Play time** sets minutes for each sitting (15–60) and Lumi's bedtime and wake-up time.
+  - Two minutes before the end, Lumi says so. Then Lumi rests on a night-sky screen.
+  - Games, stories and Fun wait, but **Talk, Calm and My day always stay open**, so a child can still communicate and follow their routine.
+  - A grown-up presses and holds the lock (then enters the password) to add 10 or 30 minutes or remove the limit until tomorrow.
+  - Only time spent playing counts. A new sitting starts after 30 minutes away.
+- **Say it like this.** Lumi's voice section, and Child › Name, fix how the tablet voice says names and local words (Xin → Shin, kopi → koh pee). The words on screen don't change.
+- **English accent.** Choose Best on this tablet, Singapore, British, American, Australian or Indian. Lumi prefers a Singapore English voice when the tablet has one. Accents without a voice on this tablet are shown faded.
+
 ## Hawker uncle: a real food stall (js/tg-primary.js)
 
 Games › With Lumi › **Hawker uncle** (Primary). The child is the uncle first, then the customer, then the uncle again.
@@ -1109,7 +1137,10 @@ web/
   js/games-adventure.js Lumi's run, Lumi's kart, Star path (css/games-adventure.css)
   js/lang.js        home language: Chinese, Malay and Tamil words and voice
   js/comingup.js    Coming up stories (social stories) with a countdown, in My day on the day
-  js/offline.js     backup and restore, and installing Lumi to work without internet
+  js/offline.js     backup and restore (with recordings and music), send to another tablet, restore points, installing Lumi to work without internet
+  js/plus.js        week at a glance, celebrations, play time and rest screen, say-it-like and accents, 3-step setup, Overview nudges
+  js/sharing.js     share a day's plan as a link and QR code, and add a plan someone shared
+  js/qr.js          a small offline QR code maker
   js/main.js        starts the app
 tools/
   bus-relay-worker.js  a tiny Cloudflare Worker that fetches LTA bus arrival times for Lumi

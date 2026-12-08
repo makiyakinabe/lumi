@@ -41,6 +41,8 @@
     })).catch(() => {});
   }
   loadAll().then(() => { if (S.screen === 'cgVoice' || S.screen === 'cgSensory') render(); });
+  // after a backup is restored (offline.js), read the recordings again
+  A.familiarReload = () => { Object.keys(clips).forEach((k) => { try { URL.revokeObjectURL(clips[k].url); } catch (e) { /* ignore */ } delete clips[k]; }); return loadAll(); };
 
   // ---------------------------------------------------------------- which lines can be recorded
   function lines() {

@@ -20,7 +20,7 @@
   A.gHeader = (active) => `<div class="row between g-header">
     <div class="row gap12">
       <button class="icon-btn sm" data-a="nav" data-to="menu" aria-label="Back to the menu">${ic('back', 22)}</button>
-      <div class="col"><h1 class="g-title">Grown-ups</h1><span class="g-sub" title="Lumi uses this tablet's own date, time and time zone (${esc(tz())})">${ic('clock', 13)} <span data-clock="date">${A.longDate()}</span>, <span data-clock="time">${A.fmt(A.fromMin(A.nowMin()))}</span></span></div>
+      <div class="col"><h1 class="g-title">Grown-ups</h1><span class="g-sub" title="Lumi uses this tablet's own date, time and time zone (${esc(tz())})">${ic('clock', 13)} <span>${esc(new Date().toLocaleDateString('en-SG', { weekday: 'short', day: 'numeric', month: 'short' }))}</span>, <span data-clock="time">${A.fmt(A.fromMin(A.nowMin()))}</span></span></div>
     </div>
     <div class="g-tabs" role="tablist">${TABS.map(([id, name, icon]) => `<button class="g-tab ${(TAB_OF[active] || active) === id ? 'on' : ''}" role="tab" aria-selected="${(TAB_OF[active] || active) === id}" data-a="nav" data-to="${id}">${ic(icon, 20)}<span>${name}</span></button>`).join('')}</div>
     <button class="g-btn" data-a="nav" data-to="menu">Done</button>
@@ -156,6 +156,7 @@
       ${A.profilesHtml ? A.profilesHtml() : ''}
       <h2 class="g-h top-gap">This child</h2>
       <label class="g-field"><span>Name (Lumi says it)</span><input id="f-child" type="text" data-input="childName" value="${esc(state.childName)}" maxlength="20"></label>
+      ${A.nameSayHtml ? A.nameSayHtml() : ''}
       <div class="g-field"><span>Age group</span><div class="row gap8">${ages}</div></div>
       ${packBox()}
       <div class="g-field"><span>Difficulty</span>${seg([[1, 'Easy'], [2, 'Medium'], [3, 'Challenge']], p.level, 'cgLevel')}<span class="g-note">${{ 1: 'Fewer, bigger choices and shorter games.', 2: 'The standard amount.', 3: 'More choices, a keyboard, longer games, no glowing hints.' }[p.level]}</span></div>
@@ -202,6 +203,7 @@
       <button class="fv-entry" data-a="nav" data-to="cgVoice">${ic('heart', 26)}<span class="grow"><b>Your own voice for Lumi</b><span>${A.familiarCount ? (() => { const c = A.familiarCount(); return c.have ? `${c.have} of ${c.total} lines recorded` : 'Record lines your child knows'; })() : ''}</span></span>${ic('chev', 22)}</button>
       ${toggle(st.speakWords, 'bToggle', 'speakWords', 'Talk board says each word')}
       <div class="g-field"><span>Talk board folders (tap to hide ones your child does not use)</span><div class="su-chips">${[['here', 'Here']].concat(D.WORD_FOLDERS.filter((f) => f.id !== 'core').map((f) => [f.id, f.name])).map(([id, name]) => { const on = !(st.hideFolders || []).includes(id); return `<button class="su-pick ${on ? 'on' : ''}" data-a="cgFolder" data-v="${id}" aria-pressed="${on}">${esc(name)}</button>`; }).join('')}</div></div>
+      ${A.voiceExtrasHtml ? A.voiceExtrasHtml() : ''}
       ${A.langSettingsHtml ? A.langSettingsHtml() : ''}
       <div class="g-field"><span>Chat with Lumi: use the microphone</span>${seg([['off', 'Off'], ['on', 'On']], st.chatMic === true ? 'on' : 'off', 'cgChatMic')}</div>
       <p class="g-note">More voices: iPad Settings › Accessibility › Spoken Content › Voices. Android: Settings › Text-to-speech.</p>`;
@@ -234,6 +236,7 @@
       ${toggle(st.voice, 'bToggle', 'voice', "Lumi's voice")}
       <div class="g-field"><span>Voice pace</span><div class="row gap8">${seg([[0.7, 'Slow'], [0.85, 'Calm'], [1, 'Normal'], [1.15, 'Quick']], st.voiceRate, 'cgRate')}<button class="g-btn small outline" data-a="cgTestVoice">${ic('speaker', 16)}<span>Test</span></button></div></div>
       <div class="g-field"><span>Music volume</span>${seg([[0.3, 'Quiet'], [0.6, 'Medium'], [0.9, 'Loud']], st.musicVolume, 'cgVol')}</div>
+      ${A.celebrateHtml ? A.celebrateHtml() : ''}
       ${more('voice', "Lumi's voice and languages", 'Voice, your own recordings, second language', voiceBits)}
       ${more('music', 'Favourite music', S.mineName ? esc(S.mineName) : 'Plays in the calm corner', `<div class="row gap8"><label class="g-btn outline file-btn">${ic('upload', 18)}<span>Upload a song</span><input type="file" accept="audio/*" data-file="music"></label>
         <span class="g-note" id="mineName">${S.mineName ? esc(S.mineName) : 'No song yet'}</span>
@@ -250,7 +253,8 @@
       <p class="g-note">A soft banner at the top. Play never stops.</p>
       ${toggle(r.next, 'cgRemNext', 'next', '10 minutes before the next step')}
       <div class="g-field"><span>Suggest a break after</span>${seg([[0, 'Off'], [10, '10 min'], [20, '20 min'], [30, '30 min']], r.breakMin, 'cgBreak')}</div>
-      <div class="g-sub-h">Our reminders</div>
+      ${A.playTimeHtml ? A.playTimeHtml() : ''}
+      <h2 class="g-h top-gap">Our reminders</h2>
       ${rem || '<p class="g-note">None yet.</p>'}
       <div class="g-sub-h">Add a reminder</div>
       <div class="row gap6 wrap">${D.REMINDER_IDEAS.map(([e, t]) => `<button class="partner-chip" data-a="cgRemIdea" data-v="${e}|${t}"><span class="emoji">${e}</span><span>${t}</span></button>`).join('')}</div>
@@ -371,6 +375,7 @@
   <div class="row gap16 grow" style="align-items:stretch">
     <div class="g-panel grow scroll">
       <div class="row between"><h2 class="g-h">How ${esc(state.childName || 'your child')} is doing</h2><div class="row gap8"><button class="g-btn small outline" data-a="nav" data-to="cgJournal">${ic('journal', 16)}<span>Notes</span></button><button class="g-btn small" data-a="nav" data-to="cgReport">${ic('upload', 16)}<span>Share a report</span></button></div></div>
+      ${A.glanceHtml ? A.glanceHtml('wide') : ''}
       ${A.plainSummaryHtml ? A.plainSummaryHtml(7) : ''}
       ${A.supportWeekHtml ? A.supportWeekHtml(7) : ''}
       ${A.focusWeekHtml ? A.focusWeekHtml() : ''}

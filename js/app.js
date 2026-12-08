@@ -259,6 +259,7 @@
     if (prefer === 'female' && FEMALE.test(v.name)) s += 6;
     if (prefer === 'male' && MALE.test(v.name) && !/female/i.test(v.name)) s += 6;
     if (NOVELTY.test(v.name)) s -= 50;
+    if (A.accentScore) s += A.accentScore(v); // the accent grown-ups prefer (plus.js)
     return s;
   }
   // slot: narrators who share a kind of voice (two women, say) take the 1st, 2nd, 3rd... best match, so on a
@@ -303,8 +304,10 @@
     if (A.langSay && A.langSay(text, opts)) return;
     tts(text);
   }
-  function tts(text) {
-    if (!text || !('speechSynthesis' in window)) return;
+  function tts(raw) {
+    if (!raw || !('speechSynthesis' in window)) return;
+    // names and local words said the way the family says them (plus.js)
+    const text = A.sayFix ? A.sayFix(raw) : raw;
     try {
       window.speechSynthesis.cancel();
       const preset = voicePreset();
@@ -332,7 +335,8 @@
       o.type = 'sine';
       o.frequency.value = freq;
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime((vol || 0.15) * (A.outingQuiet ? 0.45 : 1), t + 0.03);
+      const k = A.toneScale ? A.toneScale() : 1;
+      g.gain.linearRampToValueAtTime((vol || 0.15) * (A.outingQuiet ? 0.45 : 1) * k, t + (k < 1 ? 0.07 : 0.03));
       g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.6));
       o.connect(g);
       g.connect(audioCtx.destination);
@@ -1816,7 +1820,7 @@
             <span class="grow left">${esc(info.label)}</span>
             ${surprise ? `<span class="tag amber" title="Surprise changes on">${ic('clock', 14)}<span>${esc(e.surprise)}</span></span>` : ''}
             ${e.check && e.check.length ? `<span class="tag green" title="Before-you-go checklist">${ic('check', 14)}<span>${e.check.length}</span></span>` : ''}
-            ${e.custom ? '<span class="tag">Mine</span>' : ''}
+            ${e.from ? `<span class="tag blue" title="Shared by ${esc(e.from)}">From ${esc(e.from)}</span>` : e.custom ? '<span class="tag">Mine</span>' : ''}
           </button>
           <button class="mini-btn" data-a="bDel" data-v="${e.uid}" aria-label="Remove ${esc(info.label)}">${ic('x', 18)}</button>
         </div>`;
@@ -1903,6 +1907,7 @@
     <div class="row gap6">${dayTabs}</div>
     <div class="row gap8">
       <button class="g-btn small" data-a="bPreview">${ic('play', 18)}<span>Try as child</span></button>
+      ${A.shareBtnHtml ? A.shareBtnHtml() : ''}
       <div class="copy-wrap"><button class="g-btn small outline ${S.bCopyOpen ? 'on' : ''}" data-a="bCopyOpen" aria-expanded="${!!S.bCopyOpen}">${ic('copy', 16)}<span>Copy day</span></button>
         ${S.bCopyOpen ? `<div class="copy-pop" role="dialog" aria-label="Copy ${dayName(S.bDay)}">
           <b>Copy ${dayName(S.bDay)} to</b>
@@ -1937,6 +1942,7 @@
       ${right}
     </div>
   </div>
+  ${A.planInHtml ? A.planInHtml() : ''}
 </section>`;
   };
 

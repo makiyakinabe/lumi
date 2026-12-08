@@ -165,6 +165,7 @@
         : `<button class="ov-pick" data-a="nav" data-to="cgFocus">${ic('target', 30)}<span><b>Choose what Lumi helps with</b><span>Takes 10 seconds</span></span>${ic('chev', 20)}</button>`}
     </div>
     <div class="g-panel grow scroll">
+      ${A.nudgeHtml ? A.nudgeHtml() : ''}
       ${A.gsHtml ? A.gsHtml() : ''}
       <h2 class="g-h">What would you like to do?</h2>
       <div class="ov-actions">${ACTIONS_LIST.map(([to, icon, name, sub]) => `<button class="ov-act" data-a="nav" data-to="${to}"><span class="ov-act-ic">${ic(icon, 30)}</span><span class="ov-act-t"><b>${name}</b><span>${sub}</span></span></button>`).join('')}
@@ -172,7 +173,7 @@
     </div>
     <div class="g-panel scroll" style="width:300px">
       <h2 class="g-h">This week</h2>
-      <div class="fo-week"><div class="fo-stat"><span class="fo-ic sm">${ic('calendar', 24)}</span><b>${daysUsed}/7</b><span>days with Lumi</span></div></div>
+      ${A.glanceHtml ? A.glanceHtml('side') : `<div class="fo-week"><div class="fo-stat"><span class="fo-ic sm">${ic('calendar', 24)}</span><b>${daysUsed}/7</b><span>days with Lumi</span></div></div>`}
       ${A.focusWeekHtml()}
       ${told ? `<h2 class="g-h top-gap">Told Lumi</h2><div class="ov-told"><b>${esc(told.title)}</b><span class="mt-feel">${face(told.before)}${told.before && told.after ? ic('arrow', 14) : ''}${face(told.after)}</span></div>` : ''}
       <button class="g-link see-all top-gap" data-a="nav" data-to="cgProgress">See all progress ${ic('chev', 14)}</button>
